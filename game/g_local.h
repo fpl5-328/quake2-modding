@@ -840,7 +840,16 @@ typedef struct
 	int			health;
 	int			max_health;
 	int			savedFlags;
-
+	//Kingdom Hearts Stats--------------------------------
+	int			playerLevel;
+	int			strength;
+	int			magic;
+	int			defense;
+	int			mp;
+	int			max_mp;
+	int			ap;
+	int			max_ap;
+	//KH Stats------------------------------------
 	int			selected_item;
 	int			inventory[MAX_ITEMS];
 
@@ -1054,6 +1063,16 @@ struct edict_s
 	int			health;
 	int			max_health;
 	int			gib_health;
+	//Kingdom Hearts Stats--------------------------------
+	int			playerLevel;
+	int			strength;
+	int			magic;
+	int			defense;
+	int			mp;
+	int			max_mp;
+	int			ap;
+	int			max_ap;
+	//KH Stats------------------------------------
 	int			deadflag;
 	qboolean	show_hostile;
 
