@@ -844,6 +844,7 @@ typedef struct
 	int			playerLevel;
 	int			strength;
 	int			magic;
+	float			playerSpeed;
 	int			defense;
 	int			mp;
 	int			max_mp;
@@ -1068,6 +1069,7 @@ struct edict_s
 	int			strength;
 	int			magic;
 	int			defense;
+	float		playerSpeed;
 	int			mp;
 	int			max_mp;
 	int			ap;

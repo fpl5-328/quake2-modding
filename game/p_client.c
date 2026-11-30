@@ -620,7 +620,8 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.max_health		= 100;
 	//KH Stats on spawn
 	client->pers.strength		= 10;
-	client->pers.defense		= 10;
+	client->pers.defense		= 0;
+	client->pers.playerSpeed	= 0.5;
 
 	client->pers.max_bullets	= 200;
 	client->pers.max_shells		= 100;
@@ -664,6 +665,8 @@ void SaveClientData (void)
 		game.clients[i].pers.max_health = ent->max_health;
 		game.clients[i].pers.savedFlags = (ent->flags & (FL_GODMODE|FL_NOTARGET|FL_POWER_ARMOR));
 		game.clients[i].pers.strength = ent->strength;
+		game.clients[i].pers.defense = ent->defense;
+		game.clients[i].pers.playerSpeed = ent->playerSpeed;
 		if (coop->value)
 			game.clients[i].pers.score = ent->client->resp.score;
 	}
@@ -674,6 +677,8 @@ void FetchClientEntData (edict_t *ent)
 	ent->health = ent->client->pers.health;
 	ent->max_health = ent->client->pers.max_health;
 	ent->strength = ent->client->pers.strength;
+	ent->defense = ent->client->pers.defense;
+	ent->playerSpeed = ent->client->pers.playerSpeed;
 	ent->flags |= ent->client->pers.savedFlags;
 	if (coop->value)
 		ent->client->resp.score = ent->client->pers.score;
@@ -1630,7 +1635,8 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		}
 
 		pm.cmd = *ucmd;
-
+		pm.cmd.forwardmove*=ent->playerSpeed;
+		pm.cmd.sidemove *=ent->playerSpeed;//the players movement is now controlled by the players speed
 		pm.trace = PM_trace;	// adds default parms
 		pm.pointcontents = gi.pointcontents;
 
