@@ -101,7 +101,14 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 //		targ->svflags |= SVF_DEADMONSTER;	// now treat as a different content type
 		if (!(targ->monsterinfo.aiflags & AI_GOOD_GUY))
 		{
-			level.killed_monsters++;
+			if (attacker->client) {
+				level.killed_monsters++;
+				gi.cprintf(attacker, PRINT_HIGH, "monster killed.\n");//testing where to put gainXp
+				attacker->exp += 30;
+				if (attacker->exp >= attacker->expCap) {
+					levelUp(attacker);
+				}
+			}
 			if (coop->value && attacker->client)
 				attacker->client->resp.score++;
 			// medics won't heal monsters that they kill themselves
@@ -492,8 +499,8 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 			SpawnDamage (te_sparks, point, normal, take);
 
 		if (client) {
-			if (targ->defense > take) {
-				targ->health = targ->health - 0;
+			if (targ->defense >= take) {
+				targ->health = targ->health - 1;
 			}
 			else {
 				targ->health = targ->health - (take - targ->defense);

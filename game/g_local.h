@@ -814,6 +814,9 @@ void ChaseNext(edict_t *ent);
 void ChasePrev(edict_t *ent);
 void GetChaseTarget(edict_t *ent);
 
+
+void levelUp(edict_t *self);
+
 //============================================================================
 
 // client_t->anim_priority
@@ -842,6 +845,8 @@ typedef struct
 	int			savedFlags;
 	//Kingdom Hearts Stats--------------------------------
 	int			playerLevel;
+	int			exp;
+	int			expCap;
 	int			strength;
 	int			magic;
 	float			playerSpeed;
@@ -1066,6 +1071,8 @@ struct edict_s
 	int			gib_health;
 	//Kingdom Hearts Stats--------------------------------
 	int			playerLevel;
+	int			exp;
+	int expCap;
 	int			strength;
 	int			magic;
 	int			defense;
@@ -1130,5 +1137,6 @@ struct edict_s
 	// common data blocks
 	moveinfo_t		moveinfo;
 	monsterinfo_t	monsterinfo;
+
 };
 

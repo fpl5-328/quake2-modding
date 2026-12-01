@@ -909,11 +909,14 @@ void Cmd_DropBomb_f(edict_t* ent) {
 void Cmd_SuperStrength_f(edict_t* ent) {//testing strength actually works
 	ent->strength = 100000;
 }
-void Cmd_SuperDefense_f(edict_t* ent) {//testing strength actually works
+void Cmd_SuperDefense_f(edict_t* ent) {//testing defense actually works
 	ent->defense = 100000;
 }
 void Cmd_speed_f(edict_t* ent) {//testing speed actually works
 	ent->playerSpeed = ent->playerSpeed + 0.1;
+}
+void Cmd_levelUp_f(edict_t* ent) {//testing levelUp
+	levelUp(ent);
 }
 /*
 =================
@@ -1013,6 +1016,8 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_SuperDefense_f(ent);
 	else if (Q_stricmp(cmd, "speed") == 0)
 		Cmd_speed_f(ent);
+	else if (Q_stricmp(cmd, "levelUp") == 0)
+		Cmd_levelUp_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
