@@ -91,6 +91,7 @@ Killed
 */
 void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point)
 {
+	int gainedexp = 0;
 	if (targ->health < -999)
 		targ->health = -999;
 
@@ -104,7 +105,9 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 			if (attacker->client) {
 				level.killed_monsters++;
 				gi.cprintf(attacker, PRINT_HIGH, "monster killed.\n");//testing where to put gainXp
-				attacker->exp += 30;
+				gainedexp = (rand() % 81) + 10;
+				attacker->exp += gainedexp;
+				gi.cprintf(attacker, PRINT_HIGH, "Gained: %i EXP.\n",gainedexp);
 				if (attacker->exp >= attacker->expCap) {
 					levelUp(attacker);
 				}

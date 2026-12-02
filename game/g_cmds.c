@@ -918,6 +918,18 @@ void Cmd_speed_f(edict_t* ent) {//testing speed actually works
 void Cmd_levelUp_f(edict_t* ent) {//testing levelUp
 	levelUp(ent);
 }
+void Cmd_CastFiraga_f(edict_t* ent) {
+	CastFiraga(ent);
+}
+void Cmd_CastBlizzaga_f(edict_t* ent) {
+	CastBlizzaga(ent);
+}
+void Cmd_CastGravity_f(edict_t* ent) {
+	CastGravity(ent);
+}
+void Cmd_PrintStats_f(edict_t* ent) {
+	gi.cprintf(ent, PRINT_HIGH, "Current Stats: Level %i, EXP %i/%i, Max Health %i, Strength %i, Defense %i, Speed %f, Magic %i, Max Magic Points %i, Max Action Points %i \n",ent->playerLevel, ent->exp, ent->expCap,ent->max_health, ent->strength, ent->defense, ent->playerSpeed, ent->magic, ent->max_mp, ent->max_ap);
+}
 /*
 =================
 ClientCommand
@@ -1018,6 +1030,14 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_speed_f(ent);
 	else if (Q_stricmp(cmd, "levelUp") == 0)
 		Cmd_levelUp_f(ent);
+	else if (Q_stricmp(cmd, "CastFiraga") == 0)
+		Cmd_CastFiraga_f(ent);
+	else if (Q_stricmp(cmd, "CastBlizzaga") == 0)
+		Cmd_CastBlizzaga_f(ent);
+	else if (Q_stricmp(cmd, "CastGravity") == 0)
+		Cmd_CastGravity_f(ent);
+	else if (Q_stricmp(cmd, "PrintStats") == 0)
+		Cmd_PrintStats_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

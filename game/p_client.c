@@ -629,6 +629,7 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.max_mp			= 100;
 	client->pers.ap				= 100;
 	client->pers.max_ap			= 100;
+	client->pers.magic			= 1;
 
 
 	client->pers.max_bullets	= 200;
@@ -682,6 +683,7 @@ void SaveClientData (void)
 		game.clients[i].pers.max_mp = ent->max_mp;
 		game.clients[i].pers.ap = ent->ap;
 		game.clients[i].pers.max_ap = ent->max_ap;
+		game.clients[i].pers.magic = ent->magic;
 		if (coop->value)
 			game.clients[i].pers.score = ent->client->resp.score;
 	}
@@ -701,6 +703,7 @@ void FetchClientEntData (edict_t *ent)
 	ent->max_mp = ent->client->pers.max_mp;
 	ent->ap = ent->client->pers.ap;
 	ent->max_ap = ent->client->pers.max_ap;
+	ent->magic = ent->client->pers.magic;
 	ent->flags |= ent->client->pers.savedFlags;
 	if (coop->value)
 		ent->client->resp.score = ent->client->pers.score;
@@ -768,7 +771,39 @@ void levelUp(edict_t* self) {
 	self->mp = self->max_mp;
 	self->max_ap = self->max_ap += 10;
 	self->ap = self->max_ap;
+	if (self->playerLevel %2 != 0) {
+		self->magic = self->magic + 1;
+	}
 	gi.cprintf(self, PRINT_HIGH, "level up!.\n");
+}
+
+
+void CastFiraga(edict_t* self) {
+
+	if (self->mp < 10) {
+		return;
+	}
+
+	Firaga_Fire(self, vec3_origin, 20 * self->magic, true, EF_PLASMA);
+	self->mp -= 10;
+}
+void CastBlizzaga(edict_t* self) {
+
+	if (self->mp < 10) {
+		return;
+	}
+
+	Blizzaga_Fire(self, vec3_origin, 10 * self->magic, true, EF_PLASMA);
+	self->mp -= 10;
+}
+void CastGravity(edict_t* self) {
+
+	if (self->mp < 10) {
+		return;
+	}
+
+	Gravity_Fire(self, vec3_origin, 10 * self->magic, true, EF_PLASMA);
+	self->mp -= 10;
 }
 /*
 ================

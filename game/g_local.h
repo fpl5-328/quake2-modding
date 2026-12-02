@@ -815,7 +815,6 @@ void ChasePrev(edict_t *ent);
 void GetChaseTarget(edict_t *ent);
 
 
-void levelUp(edict_t *self);
 
 //============================================================================
 
