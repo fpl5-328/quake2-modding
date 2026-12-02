@@ -625,6 +625,11 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.strength		= 10;
 	client->pers.defense		= 0;
 	client->pers.playerSpeed	= 1.0;
+	client->pers.mp				= 100;
+	client->pers.max_mp			= 100;
+	client->pers.ap				= 100;
+	client->pers.max_ap			= 100;
+
 
 	client->pers.max_bullets	= 200;
 	client->pers.max_shells		= 100;
@@ -673,6 +678,10 @@ void SaveClientData (void)
 		game.clients[i].pers.playerLevel = ent->playerLevel;
 		game.clients[i].pers.exp = ent->exp;
 		game.clients[i].pers.expCap = ent->expCap;
+		game.clients[i].pers.mp = ent->mp;
+		game.clients[i].pers.max_mp = ent->max_mp;
+		game.clients[i].pers.ap = ent->ap;
+		game.clients[i].pers.max_ap = ent->max_ap;
 		if (coop->value)
 			game.clients[i].pers.score = ent->client->resp.score;
 	}
@@ -688,6 +697,10 @@ void FetchClientEntData (edict_t *ent)
 	ent->playerLevel = ent->client->pers.playerLevel;
 	ent->exp = ent->client->pers.exp;
 	ent->expCap = ent->client->pers.expCap;
+	ent->mp = ent->client->pers.mp;
+	ent->max_mp = ent->client->pers.max_mp;
+	ent->ap = ent->client->pers.ap;
+	ent->max_ap = ent->client->pers.max_ap;
 	ent->flags |= ent->client->pers.savedFlags;
 	if (coop->value)
 		ent->client->resp.score = ent->client->pers.score;
@@ -751,6 +764,10 @@ void levelUp(edict_t* self) {
 	self->exp -= self->expCap;
 	self->expCap += 10;
 	self->health = self->max_health;
+	self->max_mp = self->max_mp += 10;
+	self->mp = self->max_mp;
+	self->max_ap = self->max_ap += 10;
+	self->ap = self->max_ap;
 	gi.cprintf(self, PRINT_HIGH, "level up!.\n");
 }
 /*
