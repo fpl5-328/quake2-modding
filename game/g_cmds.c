@@ -930,6 +930,12 @@ void Cmd_CastGravity_f(edict_t* ent) {
 void Cmd_PrintStats_f(edict_t* ent) {
 	gi.cprintf(ent, PRINT_HIGH, "Current Stats: Level %i, EXP %i/%i, Max Health %i, Strength %i, Defense %i, Speed %f, Magic %i, Max Magic Points %i, Max Action Points %i \n",ent->playerLevel, ent->exp, ent->expCap,ent->max_health, ent->strength, ent->defense, ent->playerSpeed, ent->magic, ent->max_mp, ent->max_ap);
 }
+void Cmd_CastCuraga_f(edict_t* ent) {
+	CastCuraga(ent);
+}
+void Cmd_CastAero_f(edict_t* ent) {
+	CastAero(ent);
+}
 /*
 =================
 ClientCommand
@@ -1038,6 +1044,10 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_CastGravity_f(ent);
 	else if (Q_stricmp(cmd, "PrintStats") == 0)
 		Cmd_PrintStats_f(ent);
+	else if (Q_stricmp(cmd, "CastCuraga") == 0)
+		Cmd_CastCuraga_f(ent);
+	else if (Q_stricmp(cmd, "CastAero") == 0)
+		Cmd_CastAero_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

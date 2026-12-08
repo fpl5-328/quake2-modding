@@ -781,6 +781,7 @@ void G_SetSpectatorStats (edict_t *ent);
 void G_CheckChaseStats (edict_t *ent);
 void ValidateSelectedItem (edict_t *ent);
 void DeathmatchScoreboardMessage (edict_t *client, edict_t *killer);
+void HUD_stats(edict_t* ent);
 
 //
 // g_pweapon.c
@@ -1080,6 +1081,7 @@ struct edict_s
 	int			max_mp;
 	int			ap;
 	int			max_ap;
+	int			aero_time;
 	//KH Stats------------------------------------
 	int			deadflag;
 	qboolean	show_hostile;

@@ -105,7 +105,7 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 			if (attacker->client) {
 				level.killed_monsters++;
 				gi.cprintf(attacker, PRINT_HIGH, "monster killed.\n");//testing where to put gainXp
-				gainedexp = (rand() % 81) + 10;
+				gainedexp = (rand() % 36) + 10;
 				attacker->exp += gainedexp;
 				gi.cprintf(attacker, PRINT_HIGH, "Gained: %i EXP.\n",gainedexp);
 				if (attacker->exp >= attacker->expCap) {
@@ -502,10 +502,17 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 			SpawnDamage (te_sparks, point, normal, take);
 
 		if (client) {
-			if (targ->defense >= take) {
+			if (targ->aero_time > level.time) {
+				take = 0;
+				gi.cprintf(targ, PRINT_HIGH,
+					"Aero active! Damage Taken: %i\n", take);
+			}
+			else if (targ->defense >= take) {
+				gi.cprintf(targ, PRINT_HIGH, "Damage Taken low: %i\n", 1);
 				targ->health = targ->health - 1;
 			}
 			else {
+				gi.cprintf(targ, PRINT_HIGH, "Damage Taken: %i\n", take - targ->defense);
 				targ->health = targ->health - (take - targ->defense);
 			}
 		}

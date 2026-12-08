@@ -314,18 +314,28 @@ void HelpComputer (edict_t *ent)
 		sk = "hard+";
 
 	// send the layout
-	Com_sprintf (string, sizeof(string),
+	Com_sprintf(string, sizeof(string),
 		"xv 32 yv 8 picn help "			// background
 		"xv 202 yv 12 string2 \"%s\" "		// skill
 		"xv 0 yv 24 cstring2 \"%s\" "		// level name
-		"xv 0 yv 54 cstring2 \"%s\" "		// help 1
-		"xv 0 yv 110 cstring2 \"%s\" "		// help 2
+		"xv 50 yv 54 string2 \"Level: %i\" "		// player Level
+		"xv 120 yv 54 string2 \"Exp: %i/%i\" "		// exp
+		"xv 155 yv 64 string2 \"Max Health: %i\" "		// max health
+		"xv 50 yv 64 string2 \"Strength: %i\" "		// strength
+		"xv 50 yv 74 string2 \"Defense: %i\" "		// defense
+
+
+		"xv 50 yv 104 string2 \"Speed: %f\" "		// speed
+		"xv 50 yv 114 string2 \"Magic: %i\" "		// magic
+		"xv 50 yv 124 string2 \"Max MP: %i\" "		// mp
+		"xv 150 yv 124 string2 \"Max AP: %i\" "		// mp
 		"xv 50 yv 164 string2 \" kills     goals    secrets\" "
-		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ", 
+		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ",
+
 		sk,
 		level.level_name,
-		game.helpmessage1,
-		game.helpmessage2,
+		ent->playerLevel, ent->exp, ent->expCap, ent->max_health,
+		ent->strength, ent->defense, ent->playerSpeed, ent->magic, ent->max_mp, ent->max_ap,
 		level.killed_monsters, level.total_monsters, 
 		level.found_goals, level.total_goals,
 		level.found_secrets, level.total_secrets);
@@ -334,7 +344,14 @@ void HelpComputer (edict_t *ent)
 	gi.WriteString (string);
 	gi.unicast (ent, true);
 }
+void HUD_stats(edict_t *ent) {
+	char	string[1024];
+	Com_sprintf(string, sizeof(string), "xv 50 yv 124 string2 \"Max MP: %i\" ", ent->mp);
 
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
+	gi.unicast(ent, true);
+}
 
 /*
 ==================
@@ -386,6 +403,16 @@ void G_SetStats (edict_t *ent)
 	ent->client->ps.stats[STAT_HEALTH_ICON] = level.pic_health;
 	ent->client->ps.stats[STAT_HEALTH] = ent->health;
 	//ent->client->ps.stats[STAT_HEALTH] = ent->strength;
+
+	//kh stats
+	ent->client->ps.stats[STAT_MP] = ent->mp;
+	ent->client->ps.stats[STAT_AP] = ent->ap;
+	if (ent->aero_time>level.time) {
+		ent->client->ps.stats[STAT_AERO] = (ent->aero_time - level.time);
+	}
+	else {
+		ent->client->ps.stats[STAT_AERO] = 0;
+	}
 
 	//
 	// ammo

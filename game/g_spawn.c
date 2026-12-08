@@ -701,6 +701,56 @@ char *single_statusbar =
 "	xv	148 "
 "	pic	11 "
 "endif "
+
+
+// mp
+"yb	-50 "
+"xv	0 "
+"num 3 18 "
+"yb	-42 "
+"xv	-20 "
+"string2 \"MP\" "
+
+// ap
+"yb	-80 "
+"xv	0 "
+"num 3 19 "
+"xv	-20 "
+"string2 \"AP\" "
+
+// aero timer
+"if 20 "
+	"yb	-110 "
+	"xv	0 "
+	"num 2 20 "
+	"xv	-20 "
+	"string2 \"AERO:\" "
+"endif "
+
+// Controls
+"yb	-100 "
+"xv	-450 "
+"string2 \"Controls\" "
+"yb	-90 "
+"xv	-450 "
+"string2 \"Magic\" "
+"yb	-80 "
+"xv	-450 "
+"string2 \"E Fire\" "
+"yb	-70 "
+"xv	-450 "
+"string2 \"Q Blizzard\" "
+"yb	-60 "
+"xv	-450 "
+"string2 \"Z Gravity\" "
+"yb	-50 "
+"xv	-450 "
+"string2 \"C Curaga\" "
+"yb	-40 "
+"xv	-450 "
+"string2 \"R Aero\" "
+
+
 ;
 
 char *dm_statusbar =

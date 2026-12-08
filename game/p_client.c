@@ -23,6 +23,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 void ClientUserinfoChanged (edict_t *ent, char *userinfo);
 
 void SP_misc_teleporter_dest (edict_t *ent);
+void HUD_stats(edict_t* ent);
 
 //
 // Gross, ugly, disgustuing hack section
@@ -804,6 +805,30 @@ void CastGravity(edict_t* self) {
 
 	Gravity_Fire(self, vec3_origin, 10 * self->magic, true, EF_PLASMA);
 	self->mp -= 10;
+}
+void CastCuraga(edict_t* self) {
+	if (self->mp < 20) {
+		return;
+	}
+	if (self->health >= self->max_health) {
+		return;
+	}
+
+	self->health += 20 + (self->magic*10);
+	if (self->health > self->max_health) {
+		self->health = self->max_health;
+	}
+	self->mp -= 20;
+}
+void CastAero(edict_t* self) {
+	if (self->mp < 20) {
+		return;
+	}
+	if (self->aero_time > level.time) {
+		return;
+	}
+	self->aero_time = level.time + (10 + self->magic);
+	self->mp -= 20;
 }
 /*
 ================
