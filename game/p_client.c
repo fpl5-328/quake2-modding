@@ -858,6 +858,21 @@ void HighJump(edict_t* self) {
 	VectorSet(self->velocity,0,0,500);
 	self->ap -= 10;
 }
+void Glide(edict_t* self) {
+	if (self->ap < 1) {
+		return;
+	}
+	if (self->velocity[2] < -500) {
+		self->velocity[2] += ((self->velocity[2]) / (-5));
+		self->ap -= 1;
+	}
+	else if  (self->velocity[2] < 0){
+		self->velocity[2] += 50;
+		self->ap -= 1;
+	}
+}
+
+
 /*
 ================
 SelectRandomDeathmatchSpawnPoint
@@ -1790,6 +1805,9 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		{
 			gi.sound(ent, CHAN_VOICE, gi.soundindex("*jump1.wav"), 1, ATTN_NORM, 0);
 			PlayerNoise(ent, ent->s.origin, PNOISE_SELF);
+		}
+		if (pm.cmd.upmove >= 10 && ent->velocity[2] < 0) {
+			Glide(ent);
 		}
 
 		ent->viewheight = pm.viewheight;
