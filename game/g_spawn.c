@@ -755,6 +755,9 @@ char *single_statusbar =
 "yb	-50 "
 "xv	-350 "
 "string2 \"B HighJump\" "
+"yb	-30 "
+"xv	-350 "
+"string2 \"Hold Space(While in air) Glide\" "
 
 ;
 
