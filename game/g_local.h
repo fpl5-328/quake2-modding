@@ -1082,6 +1082,7 @@ struct edict_s
 	int			ap;
 	int			max_ap;
 	int			aero_time;
+	int			Dash_time;
 	//KH Stats------------------------------------
 	int			deadflag;
 	qboolean	show_hostile;

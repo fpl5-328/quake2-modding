@@ -830,6 +830,34 @@ void CastAero(edict_t* self) {
 	self->aero_time = level.time + (10 + self->magic);
 	self->mp -= 20;
 }
+void Dash(edict_t* self) {
+	vec3_t forward;
+	AngleVectors(self->client->v_angle, forward, NULL, NULL);
+
+	if (self->ap < 10) {
+		return;
+	}
+	if (self->Dash_time > level.time) {
+		return;
+	}
+	VectorScale(forward,1250,self->velocity);
+	self->Dash_time = level.time + 2.5;
+	self->ap -= 10;
+}
+void HighJump(edict_t* self) {
+
+	if (self->ap < 10) {
+		return;
+	}
+	if (self->Dash_time > level.time) {
+		return;
+	}
+	if (self->groundentity == NULL) {
+		return;
+	}
+	VectorSet(self->velocity,0,0,500);
+	self->ap -= 10;
+}
 /*
 ================
 SelectRandomDeathmatchSpawnPoint

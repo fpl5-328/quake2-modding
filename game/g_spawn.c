@@ -749,7 +749,12 @@ char *single_statusbar =
 "yb	-40 "
 "xv	-450 "
 "string2 \"R Aero\" "
-
+"yb	-40 "
+"xv	-350 "
+"string2 \"Shift Dash\" "
+"yb	-50 "
+"xv	-350 "
+"string2 \"B HighJump\" "
 
 ;
 

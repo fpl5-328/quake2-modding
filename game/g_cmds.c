@@ -936,6 +936,12 @@ void Cmd_CastCuraga_f(edict_t* ent) {
 void Cmd_CastAero_f(edict_t* ent) {
 	CastAero(ent);
 }
+void Cmd_Dash_f(edict_t* ent) {
+	Dash(ent);
+}
+void Cmd_HighJump_f(edict_t* ent) {
+	HighJump(ent);
+}
 /*
 =================
 ClientCommand
@@ -1048,6 +1054,10 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_CastCuraga_f(ent);
 	else if (Q_stricmp(cmd, "CastAero") == 0)
 		Cmd_CastAero_f(ent);
+	else if (Q_stricmp(cmd, "Dash") == 0)
+		Cmd_Dash_f(ent);
+	else if (Q_stricmp(cmd, "HighJump") == 0)
+		Cmd_HighJump_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
