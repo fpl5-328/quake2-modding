@@ -1089,6 +1089,7 @@ struct edict_s
 	int			Dash_time;
 	int			teleport_stuff;
 	vec3_t		saved_position;
+	qboolean	slamming;
 	//KH Stats------------------------------------
 	int			deadflag;
 	qboolean	show_hostile;

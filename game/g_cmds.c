@@ -19,7 +19,17 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 #include "g_local.h"
 #include "m_player.h"
-
+void levelUp(edict_t* self);
+void CastFiraga(edict_t* self);
+void CastBlizzaga(edict_t* self);
+void CastGravity(edict_t* self);
+void CastCuraga(edict_t* self);
+void CastAero(edict_t* self);
+void Dash(edict_t* self);
+void HighJump(edict_t* self);
+void Glide(edict_t* self);
+void Teleport(edict_t* self);
+void GroundSlam(edict_t* self);
 
 char *ClientTeam (edict_t *ent)
 {
@@ -948,6 +958,9 @@ void Cmd_Glide_f(edict_t* ent) {
 void Cmd_Teleport_f(edict_t* ent) {
 	Teleport(ent);
 }
+void Cmd_GroundSlam_f(edict_t* ent) {
+	GroundSlam(ent);
+}
 /*
 =================
 ClientCommand
@@ -1068,6 +1081,8 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_Glide_f(ent);
 	else if (Q_stricmp(cmd, "Teleport") == 0)
 		Cmd_Teleport_f(ent);
+	else if (Q_stricmp(cmd, "GrouNdSlam") == 0)
+		Cmd_GroundSlam_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

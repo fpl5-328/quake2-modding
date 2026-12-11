@@ -510,6 +510,10 @@ void P_FallingDamage (edict_t *ent)
 	if (ent->movetype == MOVETYPE_NOCLIP)
 		return;
 
+	if (ent->slamming) {
+		return;
+	}
+
 	if ((ent->client->oldvelocity[2] < 0) && (ent->velocity[2] > ent->client->oldvelocity[2]) && (!ent->groundentity))
 	{
 		delta = ent->client->oldvelocity[2];
@@ -1038,6 +1042,10 @@ void ClientEndServerFrame (edict_t *ent)
 
 	// detect hitting the floor
 	P_FallingDamage (ent);
+	if (ent->slamming && ent->groundentity != NULL) {
+		ent->slamming = false;
+		T_RadiusDamage(ent, ent, 50, ent, 100, MOD_R_SPLASH);
+	}
 
 	// apply all the damage taken this frame
 	P_DamageFeedback (ent);

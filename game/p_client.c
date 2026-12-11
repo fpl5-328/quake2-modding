@@ -851,9 +851,6 @@ void HighJump(edict_t* self) {
 	if (self->ap < 10) {
 		return;
 	}
-	if (self->Dash_time > level.time) {
-		return;
-	}
 	if (self->groundentity == NULL) {
 		return;
 	}
@@ -887,9 +884,21 @@ void Teleport(edict_t* self) {
 		gi.cprintf(self, PRINT_HIGH, "Teleported!\n");
 		self->teleport_stuff = 0;
 		self->ap -= 10;
+
 	}
 
-	
+}
+void GroundSlam(edict_t* self) {
+	if (self->ap < 10) {
+		return;
+	}
+	if (self->groundentity != NULL) {
+		return;
+	}
+
+	VectorSet(self->velocity, 0, 0, -500);
+	self->slamming = true;
+	self->ap -= 10;
 }
 
 
