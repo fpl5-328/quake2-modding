@@ -758,6 +758,10 @@ char *single_statusbar =
 "yb	-30 "
 "xv	-350 "
 "string2 \"Hold Space(While in air) Glide\" "
+"yb	-60 "
+"xv	-350 "
+"string2 \"F Save Position, F again to teleport there\" "
+
 
 ;
 

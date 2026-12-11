@@ -504,8 +504,7 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		if (client) {
 			if (targ->aero_time > level.time) {
 				take = 0;
-				gi.cprintf(targ, PRINT_HIGH,
-					"Aero active! Damage Taken: %i\n", take);
+				gi.cprintf(targ, PRINT_HIGH,"Aero active! Damage Taken: %i\n", take);
 			}
 			else if (targ->defense >= take) {
 				gi.cprintf(targ, PRINT_HIGH, "Damage Taken low: %i\n", 1);

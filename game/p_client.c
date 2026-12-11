@@ -631,6 +631,7 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.ap				= 100;
 	client->pers.max_ap			= 100;
 	client->pers.magic			= 1;
+	client->pers.teleport_stuff = 0;
 
 
 	client->pers.max_bullets	= 200;
@@ -641,6 +642,7 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.max_slugs		= 50;
 
 	client->pers.connected = true;
+	
 }
 
 
@@ -870,6 +872,24 @@ void Glide(edict_t* self) {
 		self->velocity[2] += 50;
 		self->ap -= 1;
 	}
+}
+void Teleport(edict_t* self) {
+	if (self->ap < 10) {
+		return;
+	}
+	if (self->teleport_stuff == 0) {
+		VectorCopy(self->s.origin, self->saved_position);
+		gi.cprintf(self, PRINT_HIGH, "Teleportion Spot saved\n");
+		self->teleport_stuff = 1;
+	}
+	else {
+		VectorCopy(self->saved_position, self->s.origin);
+		gi.cprintf(self, PRINT_HIGH, "Teleported!\n");
+		self->teleport_stuff = 0;
+		self->ap -= 10;
+	}
+
+	
 }
 
 

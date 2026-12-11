@@ -855,6 +855,10 @@ typedef struct
 	int			max_mp;
 	int			ap;
 	int			max_ap;
+	int			aero_time;
+	int			Dash_time;
+	int			teleport_stuff;
+	vec3_t		saved_position;
 	//KH Stats------------------------------------
 	int			selected_item;
 	int			inventory[MAX_ITEMS];
@@ -1083,6 +1087,8 @@ struct edict_s
 	int			max_ap;
 	int			aero_time;
 	int			Dash_time;
+	int			teleport_stuff;
+	vec3_t		saved_position;
 	//KH Stats------------------------------------
 	int			deadflag;
 	qboolean	show_hostile;

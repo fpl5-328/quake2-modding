@@ -945,6 +945,9 @@ void Cmd_HighJump_f(edict_t* ent) {
 void Cmd_Glide_f(edict_t* ent) {
 	Glide(ent);
 }
+void Cmd_Teleport_f(edict_t* ent) {
+	Teleport(ent);
+}
 /*
 =================
 ClientCommand
@@ -1063,6 +1066,8 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_HighJump_f(ent);
 	else if (Q_stricmp(cmd, "Glide") == 0)
 		Cmd_Glide_f(ent);
+	else if (Q_stricmp(cmd, "Teleport") == 0)
+		Cmd_Teleport_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
