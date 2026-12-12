@@ -761,6 +761,10 @@ char *single_statusbar =
 "yb	-60 "
 "xv	-350 "
 "string2 \"F Save Position, F again to teleport there\" "
+"yb	-70 "
+"xv	-350 "
+"string2 \"G while in air to Ground Slam\" "
+
 
 
 ;

@@ -30,6 +30,7 @@ void HighJump(edict_t* self);
 void Glide(edict_t* self);
 void Teleport(edict_t* self);
 void GroundSlam(edict_t* self);
+void HelpScreen(edict_t* self);
 
 char *ClientTeam (edict_t *ent)
 {
@@ -477,6 +478,7 @@ void Cmd_Inven_f (edict_t *ent)
 {
 	int			i;
 	gclient_t	*cl;
+	char		string[1024];
 
 	cl = ent->client;
 
@@ -491,12 +493,28 @@ void Cmd_Inven_f (edict_t *ent)
 
 	cl->showinventory = true;
 
-	gi.WriteByte (svc_inventory);
+	/*gi.WriteByte(svc_inventory);
 	for (i=0 ; i<MAX_ITEMS ; i++)
 	{
 		gi.WriteShort (cl->pers.inventory[i]);
-	}
+	}*/
+	Com_sprintf(string, sizeof(string),
+		"xv 50 yv -30 string \"Welcome to my Quake 2 Kingdom Hearts Mod\" "
+		"xv 50 yv -20 string \"This mod adds player stats and a level up System\" "
+		"xv 50 yv -10 string \"It adds 5 magic spells, along with mana.\" "
+		"xv 50 yv  0 string \"You can see the spell controls and mana count on the bottom of your screen\" "
+		"xv 50 yv  10 string \"It also adds 5 movement abilities to the game\" "
+		"xv 50 yv 20 string \"You can see those controls and your AP points on the bottom of your screen\" "
+		"xv 50 yv 30 string \"The spells this mod adds are fire, blizzard, cure, gravity, and aero\" "
+		"xv 50 yv 40 string \"The movement abilites added are glide, ground slam, high jump, dash,and teleport\" "
+	);
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
 	gi.unicast (ent, true);
+}
+void Cmd_HelpScreen_f(edict_t* ent)
+{
+	gi.centerprintf(ent, "Test");
 }
 
 /*
@@ -1083,6 +1101,8 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_Teleport_f(ent);
 	else if (Q_stricmp(cmd, "GrouNdSlam") == 0)
 		Cmd_GroundSlam_f(ent);
+	else if (Q_stricmp(cmd, "HelpScreen") == 0)
+		Cmd_HelpScreen_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

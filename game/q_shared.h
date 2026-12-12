@@ -1012,6 +1012,7 @@ typedef enum
 #define STAT_AP					19
 #define STAT_AERO				20
 
+
 #define	MAX_STATS				32
 
 

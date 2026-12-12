@@ -344,9 +344,53 @@ void HelpComputer (edict_t *ent)
 	gi.WriteString (string);
 	gi.unicast (ent, true);
 }
-void HUD_stats(edict_t *ent) {
+/*
+==================
+HelpComputer
+
+Draw help computer.
+==================
+*/
+void HelpScreen(edict_t* ent)
+{
 	char	string[1024];
-	Com_sprintf(string, sizeof(string), "xv 50 yv 124 string2 \"Max MP: %i\" ", ent->mp);
+	char* sk;
+
+	if (skill->value == 0)
+		sk = "easy";
+	else if (skill->value == 1)
+		sk = "medium";
+	else if (skill->value == 2)
+		sk = "hard";
+	else
+		sk = "hard+";
+
+	// send the layout
+	Com_sprintf(string, sizeof(string),
+		"xv 32 yv 8 picn help "			// background
+		"xv 202 yv 12 string2 \"%s\" "		// skill
+		"xv 0 yv 24 cstring2 \"%s\" "		// level name
+		"xv 50 yv 54 string2 \"Level: %i\" "		// player Level
+		"xv 120 yv 54 string2 \"Exp: %i/%i\" "		// exp
+		"xv 155 yv 64 string2 \"Max Health: %i\" "		// max health
+		"xv 50 yv 64 string2 \"Strength: %i\" "		// strength
+		"xv 50 yv 74 string2 \"Defense: %i\" "		// defense
+
+
+		"xv 50 yv 104 string2 \"Speed: %f\" "		// speed
+		"xv 50 yv 114 string2 \"Magic: %i\" "		// magic
+		"xv 50 yv 124 string2 \"Max MP: %i\" "		// mp
+		"xv 150 yv 124 string2 \"Max AP: %i\" "		// mp
+		"xv 50 yv 164 string2 \" kills     goals    secrets\" "
+		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ",
+
+		sk,
+		level.level_name,
+		ent->playerLevel, ent->exp, ent->expCap, ent->max_health,
+		ent->strength, ent->defense, ent->playerSpeed, ent->magic, ent->max_mp, ent->max_ap,
+		level.killed_monsters, level.total_monsters,
+		level.found_goals, level.total_goals,
+		level.found_secrets, level.total_secrets);
 
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);
@@ -521,14 +565,14 @@ void G_SetStats (edict_t *ent)
 			|| ent->client->showscores)
 			ent->client->ps.stats[STAT_LAYOUTS] |= 1;
 		if (ent->client->showinventory && ent->client->pers.health > 0)
-			ent->client->ps.stats[STAT_LAYOUTS] |= 2;
+			ent->client->ps.stats[STAT_LAYOUTS] |= 1;
 	}
 	else
 	{
 		if (ent->client->showscores || ent->client->showhelp)
 			ent->client->ps.stats[STAT_LAYOUTS] |= 1;
 		if (ent->client->showinventory && ent->client->pers.health > 0)
-			ent->client->ps.stats[STAT_LAYOUTS] |= 2;
+			ent->client->ps.stats[STAT_LAYOUTS] |= 1;
 	}
 
 	//
