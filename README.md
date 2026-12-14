@@ -26,7 +26,7 @@ This mod adds 5 magic spells into Quake 2
 All of these spells requires MP(Mana Points), you can see your total amount above your health
 -----------------------------------------------------------------------------------------------------------------------------------------------------
 Movement Abilities
------------------------------------------------------------------------------------------------------------------------------------------------------R 
+----------------------------------------------------------------------------------------------------------------------------------------------------- 
 This mod adds 5 movement abilities to Quake 2
 - Dash - Dashes the player in the direction they are looking
 - High Jump - Jump really high
