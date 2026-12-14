@@ -499,14 +499,16 @@ void Cmd_Inven_f (edict_t *ent)
 		gi.WriteShort (cl->pers.inventory[i]);
 	}*/
 	Com_sprintf(string, sizeof(string),
-		"xv 50 yv -30 string \"Welcome to my Quake 2 Kingdom Hearts Mod\" "
-		"xv 50 yv -20 string \"This mod adds player stats and a level up System\" "
-		"xv 50 yv -10 string \"It adds 5 magic spells, along with mana.\" "
-		"xv 50 yv  0 string \"You can see the spell controls and mana count on the bottom of your screen\" "
-		"xv 50 yv  10 string \"It also adds 5 movement abilities to the game\" "
-		"xv 50 yv 20 string \"You can see those controls and your AP points on the bottom of your screen\" "
-		"xv 50 yv 30 string \"The spells this mod adds are fire, blizzard, cure, gravity, and aero\" "
-		"xv 50 yv 40 string \"The movement abilites added are glide, ground slam, high jump, dash,and teleport\" "
+		"xv -100 yv -30 string \"Welcome to my Quake 2 Kingdom Hearts Mod\" "
+		"xv -100 yv -15 string \"This mod adds player stats and a level up System\" "
+		"xv -100 yv -0 string \"These stats include strength, speed, mp, ap, defense, and magic\" "
+		"xv -100 yv 15 string \"You can see your stats by pressing f1\" "
+		"xv -100 yv 30 string \"It adds 5 magic spells, which are effected by your magic stat\" "
+		"xv -100 yv 45 string \"You can see the spell controls and mp count on the bottom of your screen\" "
+		"xv -100 yv 60 string \"It also adds 5 movement abilities to the game\" "
+		"xv -100 yv 75 string \"You can see those controls and your AP points on the bottom of your screen\" "
+		"xv -100 yv 90 string \"The spells this mod adds are fire, blizzard, cure, gravity, and aero\" "
+		"xv -100 yv 105 string \"The movement abilites added are glide, ground slam, high jump, dash,and teleport\" "
 	);
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);
