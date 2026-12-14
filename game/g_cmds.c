@@ -981,6 +981,10 @@ void Cmd_Teleport_f(edict_t* ent) {
 void Cmd_GroundSlam_f(edict_t* ent) {
 	GroundSlam(ent);
 }
+void Cmd_Refill_f(edict_t* ent) {
+	ent->mp = ent->max_mp;
+	ent->ap = ent->max_ap;
+}
 /*
 =================
 ClientCommand
@@ -1105,6 +1109,8 @@ void ClientCommand (edict_t *ent)//entity is the player entity
 		Cmd_GroundSlam_f(ent);
 	else if (Q_stricmp(cmd, "HelpScreen") == 0)
 		Cmd_HelpScreen_f(ent);
+	else if (Q_stricmp(cmd, "refill") == 0)
+		Cmd_Refill_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }
