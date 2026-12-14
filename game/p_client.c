@@ -1524,7 +1524,7 @@ void ClientBegin (edict_t *ent)
 			gi.bprintf (PRINT_HIGH, "%s entered the game\n", ent->client->pers.netname);
 		}
 	}
-	gi.centerprintf(ent, "Welcome to my Kingdom Hearts Quake 2 Mod!\n \nAccess the helpscreen by pressing tab");
+	gi.centerprintf(ent, "\n \n \n \nWelcome to my Kingdom Hearts Quake 2 Mod!\n \nThis mod adds multiple features from\n \nKingdhom Hearts into Quake 2\n Access the helpscreen by pressing tab");
 	// make sure all view stuff is valid
 	ClientEndServerFrame (ent);
 }
